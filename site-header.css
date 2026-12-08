@@ -49,11 +49,12 @@ html body header.header.sg-unified-header .brand::before {
 }
 html body header.header.sg-unified-header .brand-name {
     color: #050509 !important;
-    font: 900 1.5rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif !important;
-    letter-spacing: .085em !important;
+    font: 800 1.5rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    letter-spacing: .08em !important;
     white-space: nowrap;
 }
 html body header.header.sg-unified-header .header-ctas { display: none !important; }
+html body header.header.sg-unified-header .nav-list > .sg-mobile-contact { display: none; }
 html body header.header.sg-unified-header .nav-list {
     display: flex !important;
     gap: inherit;
@@ -65,7 +66,7 @@ html body header.header.sg-unified-header .nav-list > li { margin: 0; padding: 0
 html body header.header.sg-unified-header .nav-list a {
     position: relative;
     color: #0f172a;
-    font: 700 .92rem/1.5 Arial, "Hiragino Sans", Meiryo, sans-serif !important;
+    font: 700 .92rem/1.5 "Inter", "Noto Sans JP", sans-serif !important;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -79,8 +80,35 @@ html body header.header.sg-unified-header .publication-new {
     font: 900 .62rem/1 system-ui, sans-serif;
     pointer-events: none;
 }
-@media (min-width: 881px) {
+@media (min-width: 1101px) {
     html body header.header.sg-unified-header .nav-toggle { display: none !important; }
+    html body header.header.sg-unified-header .header-ctas {
+        display: flex !important;
+        align-self: center !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+    }
+    html body header.header.sg-unified-header .header-cta {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        box-sizing: border-box !important;
+        width: 174px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        padding: 0 14px !important;
+        border: 0 !important;
+        border-radius: 4px !important;
+        background: #080808 !important;
+        color: #fff !important;
+        clip-path: none !important;
+        font: 800 .875rem/1.4 "Inter", "Noto Sans JP", sans-serif !important;
+        white-space: nowrap;
+    }
+    html body header.header.sg-unified-header .header-cta .arrow { font-size: 1rem !important; }
     html body header.header.sg-unified-header .nav {
         display: flex !important;
         position: static !important;
@@ -100,9 +128,20 @@ html body header.header.sg-unified-header .publication-new {
         pointer-events: auto !important;
     }
     html body header.header.sg-unified-header .nav-list { flex-direction: row !important; align-items: center !important; }
-    html body header.header.sg-unified-header .nav-list a { padding: 0; opacity: 1; transform: none; }
+    html body header.header.sg-unified-header .nav-list a {
+        display: inline-flex !important;
+        align-items: center !important;
+        height: 24px !important;
+        padding: 0 !important;
+        opacity: 1;
+        transform: none;
+    }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1101px) and (max-width: 1319px) {
+    html body header.header.sg-unified-header .header-inner { gap: 12px !important; }
+    html body header.header.sg-unified-header .nav { gap: 16px !important; }
+}
+@media (min-width: 1320px) {
     html body header.header.sg-unified-header .nav {
         position: absolute !important;
         width: auto !important;
@@ -111,7 +150,7 @@ html body header.header.sg-unified-header .publication-new {
         transform: translateX(-50%) !important;
     }
 }
-@media (max-width: 880px) {
+@media (max-width: 1100px) {
     html body header.header.sg-unified-header { height: 61px !important; min-height: 61px !important; }
     html body header.header.sg-unified-header .header-inner {
         height: 60px !important;
@@ -147,6 +186,10 @@ html body header.header.sg-unified-header .publication-new {
         display: none !important;
         position: absolute !important;
         inset: 60px 14px auto !important;
+        box-sizing: border-box !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
         min-height: 0 !important;
         max-height: calc(100dvh - 72px);
         overflow-y: auto;
@@ -175,6 +218,13 @@ html body header.header.sg-unified-header .publication-new {
         padding: 0 10px !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+    html body header.header.sg-unified-header .nav-list > .sg-mobile-contact { display: block; }
+    html body header.header.sg-unified-header .nav-list > .sg-mobile-contact a {
+        background: #080808 !important;
+        border-radius: 4px;
+        color: #fff !important;
+        margin-top: 6px;
     }
     html body header.header.sg-unified-header .publication-new { top: .35rem; right: .65rem; transform: none; }
 }
