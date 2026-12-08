@@ -34,12 +34,13 @@
     <link rel="prefetch" href="pricing.html">
     <link rel="prefetch" href="works.html">
     <link rel="prefetch" href="faq.html">
+    <link rel="stylesheet" href="/site-header.css?v=20261209">
 </head>
 
 <body class="standalone-menu-page">
     <div class="site-bg" aria-hidden="true"></div>
 
-        <header class="header header-concept-a">
+        <header class="header header-concept-a sg-unified-header">
         <div class="container header-inner">
             <a aria-label='SPACE GLEAM ホーム' class='brand' href='/'>
                 <span class="brand-copy">
@@ -55,12 +56,13 @@
 
             <nav id="global-nav" class="nav" aria-label="グローバルナビゲーション">
                 <ul class="nav-list">
-                    <li><a href='/services'>AI業務システム開発</a></li>
+                    <li><a href='/services' aria-current="page">AI業務システム開発</a></li>
                     <li><a href='/pricing'>料金</a></li>
                     <li><a href='/works'>実績</a></li>
                     <li><a href='/faq'>FAQ</a></li>
                     <li><a href='/partner'>パートナー制度</a></li>
-                    <li><a href="blog/">Blog<span class="nav-new-badge">新着記事あり</span></a></li>
+                    <li><a href="/news/" data-publication-channel="news" data-latest-publication="2026-12-09">お知らせ</a></li>
+                    <li><a href="/blog/" data-publication-channel="blog">Blog</a></li>
                 </ul>
             </nav>
 
@@ -348,6 +350,8 @@
     </footer>
 
     <script src="script.js?v=navigation-prefetch-20261110-v12"></script>
+    <script src="/blog/posts.js" defer></script>
+    <script src="/publication-new.js" defer></script>
 </body>
 
 </html>
