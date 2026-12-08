@@ -68,10 +68,16 @@ const browser = spawn(browserPath, [
 let socket;
 try {
     const port = await new Promise((done, reject) => {
-        const timeout = setTimeout(() => reject(new Error('Chromium did not start')), 15000);
+        let startupLog = '';
+        const timeout = setTimeout(() => reject(new Error(`Chromium did not start:\n${startupLog}`)), 15000);
         browser.on('error', (error) => { clearTimeout(timeout); reject(error); });
+        browser.once('exit', (code) => {
+            clearTimeout(timeout);
+            reject(new Error(`Chromium exited before reporting its debugging port (${code}):\n${startupLog}`));
+        });
         browser.stderr.on('data', (data) => {
-            const port = String(data).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1];
+            startupLog = (startupLog + data).slice(-2000);
+            const port = startupLog.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/)?.[1];
             if (port) { clearTimeout(timeout); done(port); }
         });
     });
