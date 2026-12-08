@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/blog/">
+
+    <title>お知らせ | SPACE GLEAM株式会社</title>
+    <link rel="icon" href="../favicon.png?v=logo13-20260702">
+    <link rel="stylesheet" href="../style.css?v=animated-header-fixed-20261121-v21">
+    <style>
+        .blog-category-tabs button {
+            min-width: 44px;
+            min-height: 44px;
+            padding-inline: 12px;
+        }
+
+        .blog-search { min-height: 44px; }
+
+        @media (max-width: 900px) {
+            .blog-category-tabs {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                scroll-snap-type: x proximity;
+                scrollbar-width: auto;
+                scrollbar-color: #64748b #e5e7eb;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .blog-category-tabs button {
+                flex: 0 0 auto;
+                scroll-snap-align: start;
+            }
+
+            .blog-category-tabs::-webkit-scrollbar { height: 8px; }
+            .blog-category-tabs::-webkit-scrollbar-track { background: #e5e7eb; }
+            .blog-category-tabs::-webkit-scrollbar-thumb { background: #64748b; border-radius: 999px; }
+        }
+    </style>
+    <style>
+    header .nav a[data-latest-publication] { position: relative; }
+    .publication-new { position: absolute; top: -0.52rem; inset-inline-end: -0.25rem; transform: translateX(25%); color: #b91c1c; font-size: .62rem; font-weight: 900; line-height: 1; white-space: nowrap; pointer-events: none; }
+    @media (max-width: 880px) {
+        .publication-new { top: .3rem; inset-inline-end: .5rem; transform: none; }
+    }
+</style>
+    <style>
+        body.news-page { background: #fff; color: #0f172a; }
+        .news-main { max-width: 1104px; padding: clamp(106px, 13vw, 158px) 24px 88px; margin: auto; }
+        .news-main h1 { font-size: clamp(2.2rem, 6vw, 4.25rem); line-height: 1.15; margin: 16px 0 32px; letter-spacing: -.04em; }
+        .news-back { color: #46546c; font-size: .85rem; }
+        .news-letter { max-width: 760px; padding-top: 26px; border-top: 1px solid #dce3ed; line-height: 1.9; }
+        .news-detail { max-width: 808px; text-align: center; }
+        .news-detail .news-letter { margin-inline: auto; text-align: left; }
+        .news-detail h1 { margin: 12px 0; font-size: clamp(1.85rem, 5vw, 3.4rem); }
+        .news-published { margin: 0 0 30px; color: #46546c; font-size: .875rem; font-variant-numeric: tabular-nums; }
+        .news-detail-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #dce3ed; text-align: left; }
+        .news-detail-footer .news-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid #dce3ed; border-radius: 6px; }
+        .news-detail-footer .news-back:hover, .news-detail-footer .news-back:focus-visible { background: #f4f7fd; }
+        .news-letter p { margin: 0 0 12px; }
+        .news-letter p:last-child { margin-bottom: 0; }
+        .news-type { display: inline-block; width: fit-content; padding: 2px 8px; font-size: .75rem; font-weight: 700; border-radius: 4px; white-space: nowrap; }
+        .news-type--business { color: #87360f; background: #ffeddc; }
+        .news-type--company { color: #274983; background: #eaf0fc; }
+        .news-type--service { color: #12604d; background: #e2f5ed; }
+        .news-type--blog { color: #4b5563; background: #f1f2f4; }
+        .news-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #dce3ed; }
+        .news-row { display: grid; grid-template-columns: 8rem 7rem 1fr auto; gap: 12px; align-items: center; padding: 17px 10px; border-bottom: 1px solid #dce3ed; color: inherit; text-decoration: none; }
+        .news-row--blog { grid-template-columns: 8rem 7rem 96px minmax(0, 1fr) auto; }
+        .news-thumb { display: block; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 5px; background: #f1f2f4; }
+        .news-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .news-row:hover, .news-row:focus-visible { background: #f4f7fd; }
+        .news-row time { font-size: .85rem; font-variant-numeric: tabular-nums; color: #46546c; }
+        .news-title { font-weight: 700; line-height: 1.55; }
+        .news-arrow { color: #2348b8; }
+        @media (max-width: 600px) {
+            .news-row { grid-template-columns: auto 1fr auto; gap: 6px 10px; }
+            .news-title { grid-column: 1 / 3; grid-row: 2; }
+            .news-arrow { grid-column: 3; grid-row: 1 / 3; }
+            .news-row--blog { grid-template-columns: 64px auto minmax(0, 1fr) auto; }
+            .news-row--blog time { grid-column: 1 / 3; grid-row: 1; }
+            .news-row--blog .news-type { grid-column: 3; grid-row: 1; }
+            .news-row--blog .news-thumb { grid-column: 1; grid-row: 2; }
+            .news-row--blog .news-title { grid-column: 2 / 4; }
+            .news-row--blog .news-arrow { grid-column: 4; }
+        }
+    </style>
+</head>
+<body class="blog-page-body standalone-menu-page news-page">
+    <header class="header header-concept-a">
+        <div class="container header-inner">
+            <a aria-label='SPACE GLEAM ホーム' class='brand' href='/'>
+                <span class="brand-copy"><span class="brand-name">SPACE GLEAM</span></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="global-nav" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="global-nav" class="nav" aria-label="グローバルナビゲーション">
+                <ul class="nav-list">
+                    <li><a href='/services'>AI業務システム開発</a></li>
+                    <li><a href='/pricing'>料金</a></li>
+                    <li><a href='/works'>実績</a></li>
+                    <li><a href='/faq'>FAQ</a></li>
+                    <li><a href='/partner'>パートナー制度</a></li>
+                    <li><a href="/news/" data-publication-channel="news" data-latest-publication="2026-12-09" aria-current="page">お知らせ</a></li>
+                    <li><a href="/blog/" data-publication-channel="blog">Blog</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-ctas">
+                <a class='header-cta' href='/contact'>担当者に相談する<span class="arrow">→</span></a>
+            </div>
+        </div>
+    </header>
+    <main class="news-main">
+        <a class="news-back" href="/">ホーム</a>
+        <h1>お知らせ</h1>
+        <ul class="news-list" aria-label="お知らせ一覧">
+            <li>
+                <a id="holiday" class="news-row" href="/news/2026-year-end-holidays/">
+                        <time datetime="2026-12-09">2026.12.09</time>
+                        <span class="news-type news-type--business">営業案内</span>
+                        <span class="news-title">年末年始休業のお知らせ</span>
+                        <span class="news-arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
+            <li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-agent-adoption-survey/">
+        <time datetime="2026-12-08">2026.12.08</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-agent-adoption-survey/ogp-first-workflow.png" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIエージェント「導入６割」をどう読む？ 中小企業が最初に試す１業務</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/internal-ai-data-governance/">
+        <time datetime="2026-11-09">2026.11.09</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/internal-ai-data-governance/ogp.webp?v=20261108-v2" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">社内データをAIに接続する前に決めること。権限・履歴・削除の設計</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/php2shell-emergency-response-2026/">
+        <time datetime="2026-10-26">2026.10.26</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/php2shell-emergency-response-2026/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">PHP重大脆弱性「PHP2Shell」で国内サービスが相次ぎ停止――企業が今すぐ確認すべきこと</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-agent-development-cost/">
+        <time datetime="2026-10-01">2026.10.01</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-agent-development-cost/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIエージェント開発の費用相場｜導入手順と失敗しない進め方【2026年版】</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-agent-production-gap/">
+        <time datetime="2026-09-07">2026.09.07</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-agent-production-gap/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">「AIエージェント」パイロットは85%、本番稼働はわずか5%。中小企業がこの溝を越える方法</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/omiotsuke-android-app-release/">
+        <time datetime="2026-08-31">2026.08.31</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/omiotsuke-android-app-release/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">「御御御付」、Android版アプリを正式リリースしました</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/omiotsuke-for-brands/">
+        <time datetime="2026-08-24">2026.08.24</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/omiotsuke-for-brands/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">食品ECに「今日使う理由」を。AIレシピ接客「御御御付 for Brands」</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/website-mcp-chatgpt-integration/">
+        <time datetime="2026-08-13">2026.08.13</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/website-mcp-chatgpt-integration/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">自社WebサイトをChatGPTから使えるようにするには？MCP対応でできること・導入方法・費用を解説</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/chatgpt-remote-mcp-web-agent/">
+        <time datetime="2026-08-10">2026.08.10</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/chatgpt-remote-mcp-web-agent/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">ChatGPTからWebサイトの機能を直接使う。SPACE GLEAMがRemote MCPを実装・実機検証</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-model-update-resilience/">
+        <time datetime="2026-07-28">2026.07.28</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-model-update-resilience/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIの出力は揺れる前提で作る。自社SaaSで実装している4つの備え</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-system-development-cost/">
+        <time datetime="2026-07-23">2026.07.23</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-system-development-cost/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIシステム開発の費用相場｜料金の内訳・開発期間・予算別の違い</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/omiotsuke-development-insights/">
+        <time datetime="2026-07-22">2026.07.22</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/omiotsuke-development-insights/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">冷蔵庫の残り物から今日の味噌汁を。「御御御付」開発の実践知</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/human-review-ai-workflow/">
+        <time datetime="2026-07-16">2026.07.16</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/human-review-ai-workflow/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIに任せきらない業務設計。人の確認を残すべき5つの場面</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/website-ai-sales-mcp/">
+        <time datetime="2026-07-15">2026.07.15</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/website-ai-sales-mcp/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">ホームページをAI営業窓口にする。診断・概算・相談をMCPでつなぐ</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-search-ready-corporate-website/">
+        <time datetime="2026-07-14">2026.07.14</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-search-ready-corporate-website/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI検索時代、会社はどう選ばれる？ChatGPT・Google AIに伝わる企業サイト</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-poc-to-production/">
+        <time datetime="2026-07-13">2026.07.13</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-poc-to-production/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIのPoCは動いたのに、本番導入できない。止まる理由と立て直し方</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/rag-data-preparation/">
+        <time datetime="2026-07-10">2026.07.10</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/rag-data-preparation/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">社内文書をAI検索する前に。RAGの精度を左右するデータ整理の実務</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/after-ai-development-diagnosis/">
+        <time datetime="2026-07-09">2026.07.09</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/after-ai-development-diagnosis/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI開発診断の結果、次に何をする？社内検討を前に進める5つの整理</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-automation-first-process/">
+        <time datetime="2026-07-08">2026.07.08</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-automation-first-process/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIで自動化する業務、最初の1つはどう選ぶ？失敗しない優先順位の決め方</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-adoption-failed-fix/">
+        <time datetime="2026-07-06">2026.07.06</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-adoption-failed-fix/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">「AIを導入したが、社内に浸透しない」という失敗を防ぐ、AI定着のための4つのステップ</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/custom-crm-sfa-versus-saas/">
+        <time datetime="2026-07-05">2026.07.05</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/custom-crm-sfa-versus-saas/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">Excelや汎用SaaSの限界。独自業務に合わせた「自社専用AIシステム」へ移行する判断基準</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-development-security-guide/">
+        <time datetime="2026-07-04">2026.07.04</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-development-security-guide/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">「API経由のデータは学習されない」は本当？企業が生成AIシステムを開発する際に知っておくべきセキュリティと情報管理の基本</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-product-mvp-value/">
+        <time datetime="2026-07-03">2026.07.03</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-product-mvp-value/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">“AIを載せただけ”にならない新規事業の設計方法。失敗するサービスと、真の顧客価値を生むプロダクトの違い</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/how-to-write-ai-rfp/">
+        <time datetime="2026-07-02">2026.07.02</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/how-to-write-ai-rfp/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">失敗しない「AIシステム開発」のRFP（提案依頼書）の書き方と、開発会社を見極める3つのポイント</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-era-business-judgment/">
+        <time datetime="2026-06-21">2026.06.21</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-era-business-judgment/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI時代に企業が失うものは「情報」ではなく「判断力」かもしれない</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-small-team-productivity/">
+        <time datetime="2026-06-20">2026.06.20</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-small-team-productivity/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIを使う会社は、なぜ少ない人数でも仕事が進むのか？</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/free-ai-development-diagnosis/">
+        <time datetime="2026-06-19">2026.06.19</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/free-ai-development-diagnosis/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI開発診断を公開しました。30秒で開発の方向性が見えてくる無料診断です</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/why-custom-business-systems-are-growing/">
+        <time datetime="2026-06-18">2026.06.18</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/why-custom-business-systems-are-growing/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">なぜ今、自社専用の業務システムを持つ企業が増えているのか？</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/why-business-systems-fail-and-how-ai-solves-it/">
+        <time datetime="2026-06-17">2026.06.17</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/why-business-systems-fail-and-how-ai-solves-it/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">なぜ多くの業務システムは使われなくなるのか？AI開発で解決できる本当の課題</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/is-ai-generated-software-secure/">
+        <time datetime="2026-06-16">2026.06.16</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/is-ai-generated-software-secure/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIで作ったシステムは本当に安全なのか？ 生成AI時代だからこそ重要になる「運用品質」</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-adoption-gap/">
+        <time datetime="2026-06-15">2026.06.15</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-adoption-gap/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AIを使う企業と使わない企業の差</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/will-todays-ai-companies-survive/">
+        <time datetime="2026-06-12">2026.06.12</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/will-todays-ai-companies-survive/card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">5年後、今のAI企業は残っているのか。それでも今AI投資を始めるべき理由</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/diffsense-three-days/">
+        <time datetime="2026-06-11">2026.06.11</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/diffsense-three-days/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">なぜDIFFsenseは3日で作れたのか</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-development-outsourcing/">
+        <time datetime="2026-06-10">2026.06.10</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-development-outsourcing/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI開発を外注するメリット｜内製との違いと失敗しない進め方</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-development-real-bottleneck/">
+        <time datetime="2026-06-09">2026.06.09</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/ai-development-real-bottleneck/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI開発で一番時間がかかったのはAIではなかった</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/no-more-throwaway-mvp/">
+        <time datetime="2026-06-08">2026.06.08</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/no-more-throwaway-mvp/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">もう「作り捨ての試作品」に、お金と時間をかけなくていい</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/ai-mvp-first-decisions/">
+        <time datetime="2026-06-04">2026.06.04</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/assets/naeb8187a566e_card.webp" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">AI受託開発の費用相場と、失敗しない会社の選び方【2026年版】</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+<li><a class="news-row news-row--blog" href="https://spacegleam.co.jp/blog/why-space-gleam-builds-own-services/">
+        <time datetime="2026-06-02">2026.06.02</time>
+        <span class="news-type news-type--blog">ブログ更新</span>
+        <span class="news-thumb"><img src="https://spacegleam.co.jp/blog/why-space-gleam-builds-own-services/card.webp?v=20261117-card-opt" alt="" width="96" height="51" loading="lazy" decoding="async"></span>
+        <span class="news-title">なぜSPACE GLEAMは自社サービスを作り続けるのか</span><span class="news-arrow" aria-hidden="true">→</span>
+    </a></li>
+        </ul>
+    </main>
+    <footer class="footer">
+        <div class="container footer-top">
+            <div class="footer-brand-col">
+                <a class='footer-logo' href='/'>SPACE GLEAM</a>
+                <div class="footer-logo-line"></div>
+                <p class="footer-tagline">アイデアを、<br class="pc-only">最短距離で事業にする。</p>
+            </div>
+
+            <div class="footer-nav-grid">
+                <div class="footer-nav-col">
+                    <h4><a href='/services'>SERVICE</a></h4>
+                    <ul>
+                        <li><a href='/services'>AI MVP開発</a></li>
+                        <li><a href='/services'>業務システム開発</a></li>
+                        <li><a href='/services'>AI導入支援</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4><a href='/works'>WORKS</a></h4>
+                    <ul>
+                        <li><a href='/works'>開発事例</a></li>
+                        <li><a href='/pricing'>料金</a></li>
+                        <li><a href='/faq'>よくある質問</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4><a href="./">BLOG</a></h4>
+                    <ul>
+                        <li><a href="./">ブログ記事一覧</a></li>
+                        <li><a href="./free-ai-development-diagnosis/">AI開発無料診断</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4><a href='/company'>COMPANY</a></h4>
+                    <ul>
+                        <li><a href='/company'>会社概要</a></li>
+                        <li><a href='/contact'>お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-vertical-line"></div>
+
+            <div class="footer-cta-col">
+                                <a class='works-cta-btn-v2' href='/#contact'>
+                    <span class="works-cta-left-v2">AI開発について無料で相談する</span>
+                    <span class="works-cta-right-v2">→</span>
+                </a>
+                            </div>
+        </div>
+
+        <div class="footer-horizontal-line"></div>
+
+        <div class="container footer-bottom">
+            <p class="footer-copyright">&copy; 2026 SPACE GLEAM. All Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href='/company'>会社概要</a>
+                <span class="divider">|</span>
+                <a href='/terms'>利用規約</a>
+                <span class="divider">|</span>
+                <a href='/privacy'>プライバシーポリシー</a>
+                <span class="divider">|</span>
+                <a href='/legal'>特定商取引法に基づく表記</a>
+            </div>
+            <div class="footer-socials">
+                <span class="follow-us">FOLLOW US</span>
+                <a href="https://x.com/SPACEGLEAMTOKYO" target="_blank" rel="noopener noreferrer" class="social-link x-link">X</a>
+            </div>
+        </div>
+    </footer>
+    <script src="./blog.js?v=20261121-restore-v2" defer></script>
+    <script src="/blog/posts.js" defer></script>
+    <script src="/publication-new.js" defer></script>
+</body>
+</html>

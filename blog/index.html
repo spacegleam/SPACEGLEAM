@@ -43,7 +43,13 @@
             }
         }
     </script>
-</head>
+<style>
+    header .nav a[data-latest-publication] { position: relative; }
+    .publication-new { position: absolute; top: -0.52rem; inset-inline-end: -0.25rem; transform: translateX(25%); color: #b91c1c; font-size: .62rem; font-weight: 900; line-height: 1; white-space: nowrap; pointer-events: none; }
+    @media (max-width: 880px) {
+        .publication-new { top: .3rem; inset-inline-end: .5rem; transform: none; }
+    }
+</style></head>
 
 <body class="blog-page-body standalone-menu-page">
     <div class="site-bg" aria-hidden="true"></div>
@@ -67,7 +73,8 @@
                     <li><a href='/works'>実績</a></li>
                     <li><a href='/faq'>FAQ</a></li>
                     <li><a href='/partner'>パートナー制度</a></li>
-                    <li><a href="./" aria-current="page">Blog<span class="nav-new-badge">新着記事あり</span></a></li>
+                    <li><a href="/news/" data-publication-channel="news" data-latest-publication="2026-12-09">お知らせ</a></li>
+                    <li><a href="/blog/" data-publication-channel="blog" aria-current="page">Blog</a></li>
                 </ul>
             </nav>
 
@@ -692,6 +699,7 @@
 
     <script src="./posts.js?v=20261108-card-opt"></script>
     <script src="./blog.js?v=navigation-prefetch-20261110-v12"></script>
+<script src="/publication-new.js" defer></script>
 </body>
 
 </html>

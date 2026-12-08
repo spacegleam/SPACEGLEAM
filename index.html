@@ -1213,6 +1213,39 @@ html body #hero .hero-grid{grid-template-columns:minmax(620px,720px) 620px!impor
 }
 }
 </style>
+<style>
+        #hero .prtimes-banner-wrapper { position: relative; }
+        #hero .holiday-notice {
+            position: absolute;
+            bottom: calc(100% + 14px);
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 100%;
+            margin: 0;
+            padding: 0 4px;
+            color: #334155;
+            font-size: clamp(.9375rem, 2.5vw, 1.0625rem);
+            font-weight: 700;
+            line-height: 1.4;
+            white-space: nowrap;
+            text-decoration: underline;
+            text-underline-offset: .18em;
+            animation: none !important;
+        }
+        #hero .holiday-notice:hover { color: #0f172a; }
+        @media (max-width: 880px) {
+            #hero .holiday-notice { bottom: calc(100% + 3px); line-height: 1.2; }
+        }
+    </style>
+<style>
+    header .nav a[data-latest-publication] { position: relative; }
+    .publication-new { position: absolute; top: -0.52rem; inset-inline-end: -0.25rem; transform: translateX(25%); color: #b91c1c; font-size: .62rem; font-weight: 900; line-height: 1; white-space: nowrap; pointer-events: none; }
+    @media (max-width: 880px) {
+        .publication-new { top: .3rem; inset-inline-end: .5rem; transform: none; }
+    }
+</style>
+<script src="/blog/posts.js" defer></script>
+    <script src="/publication-new.js" defer></script>
 </head>
 
 <body>
@@ -1239,7 +1272,8 @@ html body #hero .hero-grid{grid-template-columns:minmax(620px,720px) 620px!impor
                     <li><a href='/works'>実績</a></li>
                     <li><a href='/faq'>FAQ</a></li>
                     <li><a href='/partner'>パートナー制度</a></li>
-                    <li><a href="blog/">Blog<span class="nav-new-badge">新着記事あり</span></a></li>
+                    <li><a href="/news/" data-publication-channel="news" data-latest-publication="2026-12-09">お知らせ</a></li>
+                    <li><a href="/blog/" data-publication-channel="blog">Blog</a></li>
                 </ul>
             </nav>
 
@@ -1259,6 +1293,7 @@ html body #hero .hero-grid{grid-template-columns:minmax(620px,720px) 620px!impor
             <div class="container hero-container">
                 <!-- PR TIMES Banner -->
                 <div class="prtimes-banner-wrapper">
+                    <a class="holiday-notice" href="/news/2026-year-end-holidays/">年末年始休業のお知らせ →</a>
                     <a href="https://prtimes.jp/main/html/rd/p/000000001.000178766.html" target="_blank" rel="noopener noreferrer" class="prtimes-banner-link">
                         <span class="prtimes-banner-badge" aria-label="PR TIMES掲載">
                             <svg class="prtimes-logo-svg" viewBox="77 19 121.58475 23.225529" width="76" height="15" aria-hidden="true">

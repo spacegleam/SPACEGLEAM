@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/blog/">
+
+    <title>年末年始休業のお知らせ | SPACE GLEAM株式会社</title>
+    <link rel="icon" href="../favicon.png?v=logo13-20260702">
+    <link rel="stylesheet" href="../style.css?v=animated-header-fixed-20261121-v21">
+    <style>
+        .blog-category-tabs button {
+            min-width: 44px;
+            min-height: 44px;
+            padding-inline: 12px;
+        }
+
+        .blog-search { min-height: 44px; }
+
+        @media (max-width: 900px) {
+            .blog-category-tabs {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                scroll-snap-type: x proximity;
+                scrollbar-width: auto;
+                scrollbar-color: #64748b #e5e7eb;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .blog-category-tabs button {
+                flex: 0 0 auto;
+                scroll-snap-align: start;
+            }
+
+            .blog-category-tabs::-webkit-scrollbar { height: 8px; }
+            .blog-category-tabs::-webkit-scrollbar-track { background: #e5e7eb; }
+            .blog-category-tabs::-webkit-scrollbar-thumb { background: #64748b; border-radius: 999px; }
+        }
+    </style>
+    <style>
+    header .nav a[data-latest-publication] { position: relative; }
+    .publication-new { position: absolute; top: -0.52rem; inset-inline-end: -0.25rem; transform: translateX(25%); color: #b91c1c; font-size: .62rem; font-weight: 900; line-height: 1; white-space: nowrap; pointer-events: none; }
+    @media (max-width: 880px) {
+        .publication-new { top: .3rem; inset-inline-end: .5rem; transform: none; }
+    }
+</style>
+    <style>
+        body.news-page { background: #fff; color: #0f172a; }
+        .news-main { max-width: 1104px; padding: clamp(106px, 13vw, 158px) 24px 88px; margin: auto; }
+        .news-main h1 { font-size: clamp(2.2rem, 6vw, 4.25rem); line-height: 1.15; margin: 16px 0 32px; letter-spacing: -.04em; }
+        .news-back { color: #46546c; font-size: .85rem; }
+        .news-letter { max-width: 760px; padding-top: 26px; border-top: 1px solid #dce3ed; line-height: 1.9; }
+        .news-detail { max-width: 808px; text-align: center; }
+        .news-detail .news-letter { margin-inline: auto; text-align: left; }
+        .news-detail h1 { margin: 12px 0; font-size: clamp(1.85rem, 5vw, 3.4rem); }
+        .news-published { margin: 0 0 30px; color: #46546c; font-size: .875rem; font-variant-numeric: tabular-nums; }
+        .news-detail-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #dce3ed; text-align: left; }
+        .news-detail-footer .news-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid #dce3ed; border-radius: 6px; }
+        .news-detail-footer .news-back:hover, .news-detail-footer .news-back:focus-visible { background: #f4f7fd; }
+        .news-letter p { margin: 0 0 12px; }
+        .news-letter p:last-child { margin-bottom: 0; }
+        .news-type { display: inline-block; width: fit-content; padding: 2px 8px; font-size: .75rem; font-weight: 700; border-radius: 4px; white-space: nowrap; }
+        .news-type--business { color: #87360f; background: #ffeddc; }
+        .news-type--company { color: #274983; background: #eaf0fc; }
+        .news-type--service { color: #12604d; background: #e2f5ed; }
+        .news-type--blog { color: #4b5563; background: #f1f2f4; }
+        .news-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #dce3ed; }
+        .news-row { display: grid; grid-template-columns: 8rem 7rem 1fr auto; gap: 12px; align-items: center; padding: 17px 10px; border-bottom: 1px solid #dce3ed; color: inherit; text-decoration: none; }
+        .news-row--blog { grid-template-columns: 8rem 7rem 96px minmax(0, 1fr) auto; }
+        .news-thumb { display: block; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 5px; background: #f1f2f4; }
+        .news-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .news-row:hover, .news-row:focus-visible { background: #f4f7fd; }
+        .news-row time { font-size: .85rem; font-variant-numeric: tabular-nums; color: #46546c; }
+        .news-title { font-weight: 700; line-height: 1.55; }
+        .news-arrow { color: #2348b8; }
+        @media (max-width: 600px) {
+            .news-row { grid-template-columns: auto 1fr auto; gap: 6px 10px; }
+            .news-title { grid-column: 1 / 3; grid-row: 2; }
+            .news-arrow { grid-column: 3; grid-row: 1 / 3; }
+            .news-row--blog { grid-template-columns: 64px auto minmax(0, 1fr) auto; }
+            .news-row--blog time { grid-column: 1 / 3; grid-row: 1; }
+            .news-row--blog .news-type { grid-column: 3; grid-row: 1; }
+            .news-row--blog .news-thumb { grid-column: 1; grid-row: 2; }
+            .news-row--blog .news-title { grid-column: 2 / 4; }
+            .news-row--blog .news-arrow { grid-column: 4; }
+        }
+    </style>
+</head>
+<body class="blog-page-body standalone-menu-page news-page">
+    <header class="header header-concept-a">
+        <div class="container header-inner">
+            <a aria-label='SPACE GLEAM ホーム' class='brand' href='/'>
+                <span class="brand-copy"><span class="brand-name">SPACE GLEAM</span></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-controls="global-nav" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="global-nav" class="nav" aria-label="グローバルナビゲーション">
+                <ul class="nav-list">
+                    <li><a href='/services'>AI業務システム開発</a></li>
+                    <li><a href='/pricing'>料金</a></li>
+                    <li><a href='/works'>実績</a></li>
+                    <li><a href='/faq'>FAQ</a></li>
+                    <li><a href='/partner'>パートナー制度</a></li>
+                    <li><a href="/news/" data-publication-channel="news" data-latest-publication="2026-12-09" aria-current="page">お知らせ</a></li>
+                    <li><a href="/blog/" data-publication-channel="blog">Blog</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-ctas">
+                <a class='header-cta' href='/contact'>担当者に相談する<span class="arrow">→</span></a>
+            </div>
+        </div>
+    </header>
+    <main class="news-main news-detail">
+        <article>
+            <span class="news-type news-type--business">営業案内</span>
+            <h1>年末年始休業のお知らせ</h1>
+            <p class="news-published"><time datetime="2026-12-09">2026年12月9日</time></p>
+            <div class="news-letter">
+                        <p>平素よりSPACE GLEAM株式会社に格別のご高配を賜り、厚く御礼申し上げます。本年も、開発や事業に関する大切なご相談をお寄せいただき、また弊社のサービスをご利用いただきましたことに、心より感謝申し上げます。</p>
+                        <p>誠に勝手ながら、弊社では下記の期間を年末年始休業とさせていただきます。</p>
+                        <p><strong>休業期間：2026年12月29日〜2027年1月3日</strong></p>
+                        <p>休業期間中にいただいたお問い合わせにつきましては、2027年1月4日の営業再開後、順次確認のうえ、ご返信申し上げます。</p>
+                        <p>年末年始のご多用の折、弊社からのご連絡をお待ちのお客様には、ご返信までお時間を頂戴いたしますことをお詫び申し上げます。</p>
+                        <p>何卒ご理解を賜りますようお願い申し上げます。</p>
+                        <p>皆様が健やかに新年をお迎えになりますよう、心よりお祈り申し上げます。</p>
+                        <p>SPACE GLEAM株式会社</p>
+            </div>
+            <div class="news-detail-footer">
+                <a class="news-back" href="/news/"><span aria-hidden="true">←</span> お知らせ一覧へ戻る</a>
+            </div>
+        </article>
+    </main>
+    <footer class="footer">
+        <div class="container footer-top">
+            <div class="footer-brand-col">
+                <a class='footer-logo' href='/'>SPACE GLEAM</a>
+                <div class="footer-logo-line"></div>
+                <p class="footer-tagline">アイデアを、<br class="pc-only">最短距離で事業にする。</p>
+            </div>
+
+            <div class="footer-nav-grid">
+                <div class="footer-nav-col">
+                    <h4><a href='/services'>SERVICE</a></h4>
+                    <ul>
+                        <li><a href='/services'>AI MVP開発</a></li>
+                        <li><a href='/services'>業務システム開発</a></li>
+                        <li><a href='/services'>AI導入支援</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4><a href='/works'>WORKS</a></h4>
+                    <ul>
+                        <li><a href='/works'>開発事例</a></li>
+                        <li><a href='/pricing'>料金</a></li>
+                        <li><a href='/faq'>よくある質問</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4><a href="./">BLOG</a></h4>
+                    <ul>
+                        <li><a href="./">ブログ記事一覧</a></li>
+                        <li><a href="./free-ai-development-diagnosis/">AI開発無料診断</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4><a href='/company'>COMPANY</a></h4>
+                    <ul>
+                        <li><a href='/company'>会社概要</a></li>
+                        <li><a href='/contact'>お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-vertical-line"></div>
+
+            <div class="footer-cta-col">
+                                <a class='works-cta-btn-v2' href='/#contact'>
+                    <span class="works-cta-left-v2">AI開発について無料で相談する</span>
+                    <span class="works-cta-right-v2">→</span>
+                </a>
+                            </div>
+        </div>
+
+        <div class="footer-horizontal-line"></div>
+
+        <div class="container footer-bottom">
+            <p class="footer-copyright">&copy; 2026 SPACE GLEAM. All Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href='/company'>会社概要</a>
+                <span class="divider">|</span>
+                <a href='/terms'>利用規約</a>
+                <span class="divider">|</span>
+                <a href='/privacy'>プライバシーポリシー</a>
+                <span class="divider">|</span>
+                <a href='/legal'>特定商取引法に基づく表記</a>
+            </div>
+            <div class="footer-socials">
+                <span class="follow-us">FOLLOW US</span>
+                <a href="https://x.com/SPACEGLEAMTOKYO" target="_blank" rel="noopener noreferrer" class="social-link x-link">X</a>
+            </div>
+        </div>
+    </footer>
+    <script src="./blog.js?v=20261121-restore-v2" defer></script>
+    <script src="/blog/posts.js" defer></script>
+    <script src="/publication-new.js" defer></script>
+</body>
+</html>
